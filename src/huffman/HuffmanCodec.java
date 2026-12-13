@@ -42,7 +42,28 @@ public class HuffmanCodec {
 
     }
 
-    public int getPoolSize(){
-        return poolSize;
+    private boolean isLess(HuffmanNode a, HuffmanNode b){
+        int freqA = a.getFreq();
+        int freqB = b.getFreq();
+        return (freqA != freqB) ? (freqA < freqB) : (a.getOrder() < b.getOrder());
+    }
+
+    public HuffmanNode extractMin(){
+        if(poolSize == 0){
+            return null;
+        }
+
+        int minIndex = 0;
+        for(int i = 1; i < poolSize; i++){
+            if(isLess(pool[i], pool[minIndex])){
+                minIndex = i;
+            }
+        }
+        HuffmanNode min = pool[minIndex];
+        pool[minIndex] = pool[poolSize - 1];
+        pool[poolSize - 1] = null;
+        poolSize--;
+
+        return min;
     }
 }
