@@ -36,3 +36,31 @@ public class Stack {
         }
             return top;
     }
+
+    //O(1)
+    public void push(WagonNode node) {
+        if (node == null) {
+            return;
+        }
+        if (size + 1 > maxCount || currentWeight + node.getWeight() > maxWeight) {
+            return;
+        }
+        node.setNext(top);
+        top = node;
+        size++;
+        currentWeight += node.getWeight();
+    }
+
+    //O(1)
+    public WagonNode pop(){
+        if(isEmpty()){
+            return null;
+        }
+        WagonNode removed = top;
+        top = top.getNext();
+        removed.setNext(null);
+        size--;
+        currentWeight -= removed.getWeight();
+        return removed;
+    }
+}
