@@ -15,17 +15,17 @@ public class WagonNode {
 
     // O(1)
     public int getId(){
-        return this.id;
+        return id;
     }
 
     // O(1)
     public int getWeight(){
-        return this.weight;
+        return weight;
     }
 
     // O(1)
     public WagonNode getNext(){
-        return this.next;
+        return next;
     }
 
     // O(1)

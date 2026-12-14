@@ -2,11 +2,11 @@ package ds;
 
 public class Stack {
 
-    private WagonNode top = null;
-    private int size = 0;
     private int currentWeight = 0;
-    private int maxCount;  //m
-    private int maxWeight; //W
+    private final int maxCount;  //m
+    private final int maxWeight; //W
+
+    private LinkedList list = new LinkedList();
 
     //O(1)
     public Stack(int maxCount, int maxWeight){
@@ -15,8 +15,8 @@ public class Stack {
     }
 
     //O(1)
-    public int getSize(){
-        return size;
+    public int size(){
+        return list.size();
     }
 
     //O(1)
@@ -25,42 +25,43 @@ public class Stack {
     }
 
     //O(1)
+    public boolean wouldExceedWeight(int weight){
+        return currentWeight + weight > maxWeight;
+    }
+
+
+    //O(1)
     public boolean isEmpty(){
-        return size == 0;
+        return list.isEmpty();
+    }
+
+    //O(1)
+    public boolean isFull(){
+        return list.size() >= maxCount;
     }
 
     //O(1)
     public WagonNode peek(){
-        if(isEmpty()){
-            return null;
-        }
-            return top;
+            return list.peekFirst();
     }
 
     //O(1)
     public void push(WagonNode node) {
-        if (node == null) {
+        if (node == null || isFull() || wouldExceedWeight(node.getWeight())) {
             return;
         }
-        if (size + 1 > maxCount || currentWeight + node.getWeight() > maxWeight) {
-            return;
+        else{
+            list.addFirst(node);
+            currentWeight += node.getWeight();
         }
-        node.setNext(top);
-        top = node;
-        size++;
-        currentWeight += node.getWeight();
     }
 
     //O(1)
     public WagonNode pop(){
-        if(isEmpty()){
-            return null;
+        WagonNode removed = list.removeFirst();
+        if(removed != null){
+            currentWeight -= removed.getWeight();
         }
-        WagonNode removed = top;
-        top = top.getNext();
-        removed.setNext(null);
-        size--;
-        currentWeight -= removed.getWeight();
         return removed;
     }
 }

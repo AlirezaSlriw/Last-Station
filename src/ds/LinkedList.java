@@ -61,7 +61,6 @@ public class LinkedList {
         return size == 0;
     }
 
-    //O(1)
     public int size(){
         return size;
     }
