@@ -29,4 +29,9 @@ public class Queue {
         return list.size();
     }
 
+    //O(n)
+    public void clear(){
+        list.clear();
+    }
+
 }
