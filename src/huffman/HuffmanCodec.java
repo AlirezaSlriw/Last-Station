@@ -35,8 +35,7 @@ public class HuffmanCodec {
                 HuffmanNode leaf = new HuffmanNode((char)('A' + i), frequency[i], nextOrder, null, null);
                 nextOrder++;
 
-                pool[poolSize] = leaf;
-                poolSize++;
+                addToPool(leaf);
             }
         }
 
@@ -65,5 +64,34 @@ public class HuffmanCodec {
         poolSize--;
 
         return min;
+    }
+
+    private void addToPool(HuffmanNode node){
+        pool[poolSize] = node;
+        poolSize++;
+    }
+
+    public void buildTree(){
+        if(poolSize == 0){
+            root = null;
+            return;
+        }
+
+        while (poolSize > 1){
+            HuffmanNode left = extractMin();
+            HuffmanNode right = extractMin();
+
+            HuffmanNode parent = new HuffmanNode('\0', left.getFreq() + right.getFreq(), nextOrder, left, right);
+            nextOrder++;
+
+            addToPool(parent);
+        }
+
+        root = extractMin();
+    }
+
+    // Used for testing and later for encode/decode
+    public HuffmanNode getRoot(){
+        return root;
     }
 }
