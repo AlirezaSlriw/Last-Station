@@ -6,6 +6,7 @@ public class HuffmanCodec {
     private HuffmanNode[] pool = new HuffmanNode[6];
     private int poolSize = 0;
     private int nextOrder = 1;
+    private String[] codes = new String[6];
 
     //Null input is treated as an empty string
     //Characters outside ['A','F'] are ignored
@@ -93,5 +94,37 @@ public class HuffmanCodec {
     // Used for testing and later for encode/decode
     public HuffmanNode getRoot(){
         return root;
+    }
+
+    private void constructCode(HuffmanNode node, String path){
+        if(node == null) return;
+
+        if (node.isLeaf()){
+            codes[node.getSymbol() - 'A'] = path;
+        }
+        else{
+            constructCode(node.getLeft(), path + '0');
+            constructCode(node.getRight(), path + '1');
+        }
+    }
+
+    public void buildCodes(){
+        codes = new String[6];
+        if(root == null){
+            return;
+        }
+        else if(root.isLeaf()){
+            codes[root.getSymbol() - 'A'] = "0";
+        }
+        else{
+            constructCode(root, "");
+        }
+    }
+
+    public String getCode(char c){
+        if(c < 'A' || c > 'F'){
+            return null;
+        }
+        return codes[c - 'A'];
     }
 }
