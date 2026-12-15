@@ -144,4 +144,49 @@ public class HuffmanCodec {
 
         return sb.toString();
     }
+
+    //decode returns null for invalid inputs
+    public String decode(String bits){
+        if(bits == null || bits.equals("")) return "";
+        if(root == null) return null;
+
+        StringBuilder sb = new StringBuilder();
+        HuffmanNode current = root;
+
+        if(root.isLeaf()){
+            for(char c : bits.toCharArray()){
+                if(c == '0'){
+                    sb.append(root.getSymbol());
+                }
+                else{
+                    return null;
+                }
+
+            }
+            return sb.toString();
+        }
+
+        for(char c : bits.toCharArray()){
+            if(c == '0'){
+                current = current.getLeft();
+            }
+            else if(c == '1'){
+                current = current.getRight();
+
+            }
+            else{
+                return null;
+            }
+
+            if(current.isLeaf()){
+                sb.append(current.getSymbol());
+                current = root;
+            }
+        }
+
+        if(current != root){
+            return null;
+        }
+        return sb.toString();
+    }
 }
