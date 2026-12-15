@@ -127,4 +127,21 @@ public class HuffmanCodec {
         }
         return codes[c - 'A'];
     }
+
+
+    //encode must be called with the same string that was used to build the tree
+    //Characters without a code (outside ['A', 'F'] or absent from the tree) are skipped
+    public String encode(String s){
+        if(s == null) return "";
+        StringBuilder sb = new StringBuilder();
+
+        for(char c : s.toCharArray()){
+            String code = getCode(c);
+            if(code != null){
+                sb.append(code);
+            }
+        }
+
+        return sb.toString();
+    }
 }
