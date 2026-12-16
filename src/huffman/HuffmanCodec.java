@@ -189,4 +189,41 @@ public class HuffmanCodec {
         }
         return sb.toString();
     }
+
+    public int getTotalSymbols(){
+        int sum = 0;
+        for(int x : frequency){
+            sum += x;
+        }
+        return sum;
+    }
+
+    //Call buildCodes() first, on the tree built from the same frequencies
+    public int getEncodedBitCount(){
+        int sum = 0;
+        for(int i = 0; i < 6; i++){
+            if(codes[i] != null){
+                sum += codes[i].length() * frequency[i];
+            }
+        }
+        return sum;
+    }
+
+    //Call buildCodes() first, on the tree built from the same frequencies
+    //Returns -1.0 when L = 0 (not computable)
+    public double getRatio(){
+        int L = getTotalSymbols();
+        if (L == 0) return -1.0;
+
+        int B = getEncodedBitCount();
+        return B / (3.0 * L);
+    }
+
+    //Returns -1.0 when the ratio is not computable (L = 0).
+    public double getReduction(){
+        double ratio = getRatio();
+        if (ratio < 0) return -1.0;
+
+        return 100 * (1 - ratio);
+    }
 }
