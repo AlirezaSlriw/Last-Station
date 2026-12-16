@@ -7,6 +7,7 @@ public class HuffmanCodec {
     private int poolSize = 0;
     private int nextOrder = 1;
     private String[] codes = new String[6];
+    private StringBuilder mergeLog = new StringBuilder();
 
     //Null input is treated as an empty string
     //Characters outside ['A','F'] are ignored
@@ -30,6 +31,7 @@ public class HuffmanCodec {
         poolSize = 0;
         nextOrder = 1;
         root = null;
+        mergeLog.setLength(0);
 
         for(int i = 0; i <= 5; i++){
             if(frequency[i] > 0){
@@ -78,6 +80,7 @@ public class HuffmanCodec {
             return;
         }
 
+        int step = 1;
         while (poolSize > 1){
             HuffmanNode left = extractMin();
             HuffmanNode right = extractMin();
@@ -86,6 +89,13 @@ public class HuffmanCodec {
             nextOrder++;
 
             addToPool(parent);
+
+
+            mergeLog.append("Step ").append(step).append(": ")
+                    .append(label(left)).append(" + ").append(label(right))
+                    .append(" -> ").append(label(parent))
+                    .append(" | remaining trees: ").append(poolSize).append("\n");
+            step++;
         }
 
         root = extractMin();
@@ -238,5 +248,17 @@ public class HuffmanCodec {
         }
 
         return decoded.equals(s);
+    }
+
+    //Leaf -> "C(1)", internal node -> "N7(2)" (N + creation order then frequency)
+    private String label(HuffmanNode node){
+        if(node.isLeaf()){
+            return node.getSymbol() + "(" + node.getFreq() + ")";
+        }
+        return "N" + node.getOrder() + "(" + node.getFreq() + ")";
+    }
+
+    public String getMergeLog(){
+        return mergeLog.toString();
     }
 }
