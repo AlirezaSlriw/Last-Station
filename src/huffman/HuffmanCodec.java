@@ -226,4 +226,17 @@ public class HuffmanCodec {
 
         return 100 * (1 - ratio);
     }
+
+    public boolean verifyRoundTrip(String s){
+        if(s == null){
+            s = "";
+        }
+
+        String decoded = decode(encode(s));
+        if(decoded == null){
+            return false;
+        }
+
+        return decoded.equals(s);
+    }
 }
