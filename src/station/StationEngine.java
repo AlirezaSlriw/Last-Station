@@ -70,4 +70,58 @@ public class StationEngine {
         log.record('A');
         return Result.ok("Wagon " + id + " (weight " + weight + ") added to the input queue.");
     }
+
+    //All checks happen before anything is moved
+    public Result push(){
+        WagonNode head = input.peek();
+        if(head == null){
+            return recordFailure("PUSH rejected: the input queue is empty.");
+        }
+        if(stack.isFull()){
+            return recordFailure("PUSH rejected: the stack is full (limit m = " + maxCount + ").");
+        }
+        if(stack.wouldExceedWeight(head.getWeight())){
+            int total = stack.getCurrentWeight() + head.getWeight();
+            return recordFailure("PUSH rejected: total weight would be " + total
+                    + ", above the limit W = " + maxWeight + ".");
+        }
+
+        WagonNode wagon = input.dequeue();
+        stack.push(wagon);
+        log.record('B');
+        return Result.ok("Wagon " + wagon.getId() + " moved from the input queue to the stack.");
+    }
+
+    public Result pop(){
+        if(stack.isEmpty()){
+            return recordFailure("POP rejected: the stack is empty.");
+        }
+
+        WagonNode wagon = stack.pop();
+        output.enqueue(wagon);
+        log.record('C');
+        return Result.ok("Wagon " + wagon.getId() + " moved from the stack to the output queue.");
+    }
+
+    public Result bypass(){
+        if(input.isEmpty()){
+            return recordFailure("BYPASS rejected: the input queue is empty.");
+        }
+
+        WagonNode wagon = input.dequeue();
+        output.enqueue(wagon);
+        log.record('D');
+        return Result.ok("Wagon " + wagon.getId() + " went straight to the output queue.");
+    }
+
+    //The id stays registered in IdRegistry so it can never be used again
+    public Result dequeue(){
+        if(output.isEmpty()){
+            return recordFailure("DEQ rejected: the output queue is empty.");
+        }
+
+        WagonNode wagon = output.dequeue();
+        log.record('E');
+        return Result.ok("Wagon " + wagon.getId() + " (weight " + wagon.getWeight() + ") left the station.");
+    }
 }
