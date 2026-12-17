@@ -124,4 +124,38 @@ public class StationEngine {
         log.record('E');
         return Result.ok("Wagon " + wagon.getId() + " (weight " + wagon.getWeight() + ") left the station.");
     }
+
+    //Read-only. changes nothing and records no event
+    public Result find(int id){
+        String found = search("input queue", input.peek(), id);
+        if(found == null){
+            found = search("stack (position 1 = top)", stack.peek(), id);
+        }
+        if(found == null){
+            found = search("output queue", output.peek(), id);
+        }
+        if(found == null){
+            return Result.ok("Wagon " + id + " was not found in any section.");
+        }
+        return Result.ok(found);
+    }
+
+    private String search(String section, WagonNode head, int id){
+        int position = 1;
+        WagonNode current = head;
+        while(current != null){
+            if(current.getId() == id){
+                return "Wagon " + id + " found in the " + section + " at position " + position
+                        + ", weight " + current.getWeight() + ".";
+            }
+            current = current.getNext();
+            position++;
+        }
+        return null;
+    }
+
+    //Runs Huffman on the recorded events
+    public Result compress(){
+        return Result.ok(codec.compress(log.getLog()));
+    }
 }
