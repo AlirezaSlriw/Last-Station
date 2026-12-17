@@ -12,9 +12,9 @@ public class StationEngine {
     private final IdRegistry ids = new IdRegistry();
     private final EventLog log = new EventLog();
     private final HuffmanCodec codec = new HuffmanCodec();
-    //m
+    //M
     private final int maxCount;
-    //w
+    //W
     private final int maxWeight;
     private int failureCount = 0;
 
@@ -51,5 +51,23 @@ public class StationEngine {
         while(!stack.isEmpty()){
             stack.pop();
         }
+    }
+
+    //Weight above W is allowed in the input queue (it is only checked on PUSH)
+    public Result enqueue(int id, int weight){
+        if(id <= 0){
+            return recordFailure("ENQ rejected: id must be a positive whole number.");
+        }
+        if(weight <= 0){
+            return recordFailure("ENQ rejected: weight must be a positive whole number.");
+        }
+        if(ids.contain(id)){
+            return recordFailure("ENQ rejected: id " + id + " has already been used.");
+        }
+
+        ids.register(id);
+        input.enqueue(new WagonNode(id, weight));
+        log.record('A');
+        return Result.ok("Wagon " + id + " (weight " + weight + ") added to the input queue.");
     }
 }
