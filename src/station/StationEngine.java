@@ -127,26 +127,20 @@ public class StationEngine {
 
     //Read-only. changes nothing and records no event
     public Result find(int id){
-        String found = search("input queue", input.peek(), id);
-        if(found == null){
-            found = search("stack (position 1 = top)", stack.peek(), id);
-        }
-        if(found == null){
-            found = search("output queue", output.peek(), id);
-        }
-        if(found == null){
-            return Result.ok("Wagon " + id + " was not found in any section.");
-        }
+        String found = search("input queue", "front", input.peek(), id);
+        if(found == null){ found = search("stack", "top", stack.peek(), id); }
+        if(found == null){ found = search("output queue", "front", output.peek(), id); }
+        if(found == null){ return Result.ok("Wagon " + id + " was not found in any section."); }
         return Result.ok(found);
     }
 
-    private String search(String section, WagonNode head, int id){
+    private String search(String section, String from, WagonNode head, int id){
         int position = 1;
         WagonNode current = head;
         while(current != null){
             if(current.getId() == id){
                 return "Wagon " + id + " found in the " + section + " at position " + position
-                        + ", weight " + current.getWeight() + ".";
+                        + " (counted from the " + from + "), weight " + current.getWeight() + ".";
             }
             current = current.getNext();
             position++;
