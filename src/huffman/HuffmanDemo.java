@@ -3,6 +3,7 @@ package huffman;
 import java.util.Scanner;
 
 public class HuffmanDemo {
+    // O(n + k^2)
     public static void main(String[] args){
         String events;
         if (args.length > 0){

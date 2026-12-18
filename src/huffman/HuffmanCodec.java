@@ -11,6 +11,7 @@ public class HuffmanCodec {
 
     //Null input is treated as an empty string
     //Characters outside ['A','F'] are ignored
+    // O(n)
     public void calculateFrequency(String s){
         frequency = new int[6];
         if(s != null){
@@ -22,10 +23,12 @@ public class HuffmanCodec {
         }
     }
 
+    // O(1)
     public int[] getFrequency(){
         return frequency.clone();
     }
 
+    // O(1)
     public void buildLeaves(){
         pool = new HuffmanNode[6];
         poolSize = 0;
@@ -46,12 +49,14 @@ public class HuffmanCodec {
 
     }
 
+    // O(1)
     private boolean isLess(HuffmanNode a, HuffmanNode b){
         int freqA = a.getFreq();
         int freqB = b.getFreq();
         return (freqA != freqB) ? (freqA < freqB) : (a.getOrder() < b.getOrder());
     }
 
+    // O(k)
     HuffmanNode extractMin(){
         if(poolSize == 0){
             return null;
@@ -71,11 +76,13 @@ public class HuffmanCodec {
         return min;
     }
 
+    // O(1)
     private void addToPool(HuffmanNode node){
         pool[poolSize] = node;
         poolSize++;
     }
 
+    // O(k^2)
     public void buildTree(){
         if(poolSize == 0){
             return;
@@ -103,10 +110,12 @@ public class HuffmanCodec {
     }
 
     // Used for testing and later for encode/decode
+    // O(1)
     HuffmanNode getRoot(){
         return root;
     }
 
+    // O(k)
     private void constructCode(HuffmanNode node, String path){
         if(node == null) return;
 
@@ -119,6 +128,7 @@ public class HuffmanCodec {
         }
     }
 
+    // O(k)
     public void buildCodes(){
         codes = new String[6];
         if(root == null){
@@ -132,6 +142,7 @@ public class HuffmanCodec {
         }
     }
 
+    // O(1)
     public String getCode(char c){
         if(c < 'A' || c > 'F'){
             return null;
@@ -142,6 +153,7 @@ public class HuffmanCodec {
 
     //encode must be called with the same string that was used to build the tree
     //Characters without a code (outside ['A', 'F'] or absent from the tree) are skipped
+    // O(n)
     public String encode(String s){
         if(s == null) return "";
         StringBuilder sb = new StringBuilder();
@@ -157,6 +169,7 @@ public class HuffmanCodec {
     }
 
     //decode returns null for invalid inputs
+    // O(m)
     public String decode(String bits){
         if(bits == null || bits.equals("")) return "";
         if(root == null) return null;
@@ -201,6 +214,7 @@ public class HuffmanCodec {
         return sb.toString();
     }
 
+    // O(1)
     public int getTotalSymbols(){
         int sum = 0;
         for(int x : frequency){
@@ -210,6 +224,7 @@ public class HuffmanCodec {
     }
 
     //Call buildCodes() first, on the tree built from the same frequencies
+    // O(1)
     public int getEncodedBitCount(){
         int sum = 0;
         for(int i = 0; i < 6; i++){
@@ -222,6 +237,7 @@ public class HuffmanCodec {
 
     //Call buildCodes() first, on the tree built from the same frequencies
     //Returns -1.0 when L = 0 (not computable)
+    // O(1)
     public double getRatio(){
         int L = getTotalSymbols();
         if (L == 0) return -1.0;
@@ -231,6 +247,7 @@ public class HuffmanCodec {
     }
 
     //Returns -1.0 when the ratio is not computable (L = 0).
+    // O(1)
     public double getReduction(){
         double ratio = getRatio();
         if (ratio < 0) return -1.0;
@@ -238,6 +255,7 @@ public class HuffmanCodec {
         return 100 * (1 - ratio);
     }
 
+    // O(n + m)
     public boolean verifyRoundTrip(String s){
         if(s == null){
             s = "";
@@ -252,6 +270,7 @@ public class HuffmanCodec {
     }
 
     //Leaf -> "C(1)", internal node -> "N7(2)" (N + creation order then frequency)
+    // O(1)
     private String label(HuffmanNode node){
         if(node.isLeaf()){
             return node.getSymbol() + "(" + node.getFreq() + ")";
@@ -259,18 +278,21 @@ public class HuffmanCodec {
         return "N" + node.getOrder() + "(" + node.getFreq() + ")";
     }
 
+    // O(k)
     public String getMergeLog(){
         return mergeLog.toString();
     }
 
     //Draws the final tree as indented text (0 = left child, 1 = right child)
     //Returns an empty string when there is no tree
+    // O(k)
     public String getTreeText(){
         StringBuilder out = new StringBuilder();
         appendTree(root, "", "", out);
         return out.toString();
     }
 
+    // O(k)
     private void appendTree(HuffmanNode node, String indent, String edge, StringBuilder out){
         if(node == null) return;
 
@@ -281,6 +303,7 @@ public class HuffmanCodec {
 
     //Runs the whole process on s and returns a full text report
     //Null input is treated as an empty string
+    // O(n + k^2)
     public String compress(String s){
         if(s == null){
             s = "";
