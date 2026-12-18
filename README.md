@@ -49,15 +49,6 @@ A Java Data Structures mini-project (**Last Station** / ایستگاه آخر) i
   * `HuffmanCodec`: Case-normalized (`A`–`F`) frequency counting, tie-broken tree construction (ordered by frequency then creation `order`, linear-scan `extractMin` giving $O(k^2)$ where $k \le 6$), code generation (`0` = left, `1` = right; single-symbol `"0"`), `encode`, `decode` (rejecting invalid bits and incomplete/null-path states), round-trip check (`Decode(Encode(S)) == S`), $3L$ baseline ratio/reduction metrics, merge log, ASCII tree text, and full `compress` report.
   * `HuffmanDemo`: Standalone CLI runner accepting an event string via `args[0]` or standard input (`stdin`).
 
-### Remaining / Presentation Checks
-
-* Run live terminal verification for all required edge cases during presentation:
-  * Normal operation flows and exact boundary hits on `m` and `W`.
-  * Separate rejections for wagon-count capacity (`m`) and weight limit (`W`).
-  * Duplicate IDs (including IDs previously dispatched with `DEQ`).
-  * Missing/extra arguments, invalid numeric values, unknown commands, and operations on empty structures.
-  * Huffman edge cases: empty log ($L = 0$), single-symbol log ($k = 1$), and standalone `AABBCDEF`.
-
 ## Command Reference
 
 | Keyword | Syntax | Event Symbol | Description |
