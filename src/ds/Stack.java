@@ -64,4 +64,9 @@ public class Stack {
         }
         return removed;
     }
+
+    //O(n)
+    public void clear(){
+        list.clear();
+    }
 }

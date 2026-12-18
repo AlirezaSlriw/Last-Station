@@ -48,9 +48,7 @@ public class StationEngine {
     public void shutdown(){
         input.clear();
         output.clear();
-        while(!stack.isEmpty()){
-            stack.pop();
-        }
+        stack.clear();
     }
 
     //Weight above W is allowed in the input queue (it is only checked on PUSH)
