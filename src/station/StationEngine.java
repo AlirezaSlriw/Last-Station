@@ -18,26 +18,39 @@ public class StationEngine {
     private final int maxWeight;
     private int failureCount = 0;
 
+    // O(1)
     public StationEngine(int maxCount, int maxWeight){
         this.maxCount = maxCount;
         this.maxWeight = maxWeight;
         this.stack = new Stack(maxCount, maxWeight);
     }
 
+    // O(1)
     public WagonNode getInputHead(){ return input.peek(); }
+    // O(1)
     public WagonNode getStackTop(){ return stack.peek(); }
+    // O(1)
     public WagonNode getOutputHead(){ return output.peek(); }
 
+    // O(1)
     public int getInputSize(){ return input.size(); }
+    // O(1)
     public int getStackSize(){ return stack.size(); }
+    // O(1)
     public int getOutputSize(){ return output.size(); }
 
+    // O(1)
     public int getCurrentWeight(){ return stack.getCurrentWeight(); }
+    // O(1)
     public int getMaxCount(){ return maxCount; }
+    // O(1)
     public int getMaxWeight(){ return maxWeight; }
+    // O(1)
     public int getFailureCount(){ return failureCount; }
+    // O(n)
     public String getEventLog(){ return log.getLog(); }
 
+    // O(1)
     public Result recordFailure(String message){
         failureCount++;
         log.record('F');
@@ -45,6 +58,7 @@ public class StationEngine {
     }
 
     //Releases every remaining wagon
+    // O(n)
     public void shutdown(){
         input.clear();
         output.clear();
@@ -52,6 +66,7 @@ public class StationEngine {
     }
 
     //Weight above W is allowed in the input queue (it is only checked on PUSH)
+    // O(m) amortized (m = number of registered ids)
     public Result enqueue(int id, int weight){
         if(id <= 0){
             return recordFailure("ENQ rejected: id must be a positive whole number.");
@@ -70,6 +85,7 @@ public class StationEngine {
     }
 
     //All checks happen before anything is moved
+    // O(1)
     public Result push(){
         WagonNode head = input.peek();
         if(head == null){
@@ -90,6 +106,7 @@ public class StationEngine {
         return Result.ok("Wagon " + wagon.getId() + " moved from the input queue to the stack.");
     }
 
+    // O(1)
     public Result pop(){
         if(stack.isEmpty()){
             return recordFailure("POP rejected: the stack is empty.");
@@ -101,6 +118,7 @@ public class StationEngine {
         return Result.ok("Wagon " + wagon.getId() + " moved from the stack to the output queue.");
     }
 
+    // O(1)
     public Result bypass(){
         if(input.isEmpty()){
             return recordFailure("BYPASS rejected: the input queue is empty.");
@@ -113,6 +131,7 @@ public class StationEngine {
     }
 
     //The id stays registered in IdRegistry so it can never be used again
+    // O(1)
     public Result dequeue(){
         if(output.isEmpty()){
             return recordFailure("DEQ rejected: the output queue is empty.");
@@ -124,6 +143,7 @@ public class StationEngine {
     }
 
     //Read-only. changes nothing and records no event
+    // O(n)
     public Result find(int id){
         String found = search("input queue", "front", input.peek(), id);
         if(found == null){ found = search("stack", "top", stack.peek(), id); }
@@ -132,6 +152,7 @@ public class StationEngine {
         return Result.ok(found);
     }
 
+    // O(n)
     private String search(String section, String from, WagonNode head, int id){
         int position = 1;
         WagonNode current = head;
@@ -147,6 +168,7 @@ public class StationEngine {
     }
 
     //Runs Huffman on the recorded events
+    // O(n + k^2)
     public Result compress(){
         return Result.ok(codec.compress(log.getLog()));
     }
