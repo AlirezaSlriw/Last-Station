@@ -86,12 +86,12 @@ public class Main {
                 }
                 case "HELP" -> {
                     view.printHelp();
-                    result = Result.ok("Command list displayed above.");
+                    result = Result.ok("Command list closed.");
                     info = true;
                 }
                 case "COMPRESS" -> {
                     view.printReport(engine.compress().getMessage());
-                    result = Result.ok("Compression report displayed above.");
+                    result = Result.ok("Compression report closed.");
                     info = true;
                 }
                 case "EXIT" -> {

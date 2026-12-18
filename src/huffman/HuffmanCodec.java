@@ -309,6 +309,8 @@ public class HuffmanCodec {
             s = "";
         }
 
+        s = s.toUpperCase();
+        
         calculateFrequency(s);
         buildLeaves();
         buildTree();
