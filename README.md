@@ -116,3 +116,8 @@ java -cp out huffman.HuffmanDemo
 * `HuffmanCodec.compress` normalizes input to uppercase before calculating frequencies and rebuilding the tree/codes; `HuffmanCodec.encode` uses the codes built for the current tree.
 * `StationEngine.shutdown()` clears both queues and pops all remaining wagons from the stack without printing or recording log events.
 * Node ownership is preserved across transfers: `PUSH`, `POP`, and `BYPASS` detach and reattach the existing `WagonNode` without creating copies.
+
+## Team Members
+
+* **Alireza Salari** — [@AlirezaSlriw](https://github.com/AlirezaSlriw)
+* **Artam Ghaderi** — [@artamghaderi](https://github.com/artamghaderi)
