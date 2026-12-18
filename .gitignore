@@ -1,9 +1,15 @@
 # Compiled files
 *.class
+*.jar
+*.exe
 out/
 bin/
 build/
 target/
+
+# Manifest / META-INF
+META-INF/
+src/META-INF/
 
 # IntelliJ IDEA
 .idea/
