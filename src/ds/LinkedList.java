@@ -5,6 +5,7 @@ public class LinkedList {
     private WagonNode head = null;
     private WagonNode tail = null;
 
+    // O(1)
     public void addFirst(WagonNode node){
         if (node == null) return;
 
@@ -17,6 +18,7 @@ public class LinkedList {
         size++;
     }
 
+    // O(1)
     public WagonNode removeFirst(){
         if (size == 0) return null;
 
@@ -32,6 +34,7 @@ public class LinkedList {
         return oldHead;
     }
 
+    // O(1)
     public void addLast(WagonNode node){
         if (node == null) return;
 
@@ -47,20 +50,24 @@ public class LinkedList {
         size++;
     }
 
+    // O(1)
     public WagonNode peekFirst(){
         return head;
     }
 
+    // O(n)
     public void clear(){
         while (!isEmpty()){
             removeFirst();
         }
     }
 
+    // O(1)
     public boolean isEmpty(){
         return size == 0;
     }
 
+    // O(1)
     public int size(){
         return size;
     }
