@@ -253,7 +253,6 @@ public class TuiView {
 
     public void printReport(String text){
         clearScreen();
-        printHeader("REPORT");
         System.out.println(text);
         pause();
     }

@@ -314,76 +314,60 @@ public class HuffmanCodec {
         buildTree();
         buildCodes();
 
+        String line = "-".repeat(64);
         StringBuilder sb = new StringBuilder();
         int L = getTotalSymbols();
 
-        sb.append("=== Huffman Report ===\n");
+        sb.append("======================== HUFFMAN REPORT ========================\n");
+        sb.append(line).append("\n");
 
-        //L = 0: nothing to compress, ratio is not computable
         if(L == 0){
             sb.append("Report is empty (L = 0): compression ratio is not computable.\n");
             return sb.toString();
         }
 
-        sb.append("Events: ").append(s).append("\n");
-        sb.append("L = ").append(L).append("\n\n");
+        sb.append("Events : ").append(s).append("  (L = ").append(L).append(")\n");
+        sb.append(line).append("\n");
 
-        //Frequencies (only symbols that appear)
-        sb.append("Frequencies:\n");
+        sb.append("Frequencies\n");
         int[] freq = getFrequency();
         int distinct = 0;
         for(int i = 0; i < 6; i++){
             if(freq[i] > 0){
-                sb.append((char) ('A' + i)).append(": ").append(freq[i]).append("\n");
+                sb.append("  ").append((char) ('A' + i)).append(" : ").append(freq[i]).append("\n");
                 distinct++;
             }
         }
-        sb.append("\n");
 
-        //Merge steps
-        sb.append("Merge steps:\n");
+        sb.append(line).append("\n");
+        sb.append("Merge steps\n");
         String log = getMergeLog();
-        if(log.isEmpty()){
-            sb.append("(none)\n");
-        }
-        else{
-            sb.append(log);
-        }
-        sb.append("\n");
+        sb.append(log.isEmpty() ? "  (none)\n" : log);
 
-        //Final tree
-        sb.append("Final tree:\n");
+        sb.append(line).append("\n");
+        sb.append("Final tree\n");
         sb.append(getTreeText());
-        sb.append("\n");
 
-        //Codes
-        sb.append("Codes:\n");
+        sb.append(line).append("\n");
+        sb.append("Codes\n");
         for(char c = 'A'; c <= 'F'; c++){
             String code = getCode(c);
             if(code != null){
-                sb.append(c).append(" = ").append(code).append("\n");
+                sb.append("  ").append(c).append(" = ").append(code).append("\n");
             }
         }
         if(distinct == 1){
-            sb.append("Note: only one distinct symbol, so its code is 0 and no merge is needed.\n");
+            sb.append("  Note: only one distinct symbol, so its code is 0 and no merge is needed.\n");
         }
-        sb.append("\n");
 
-        //Encoded string and statistics
-        sb.append("Encoded: ").append(encode(s)).append("\n");
-        sb.append("B = ").append(getEncodedBitCount()).append(" bits, 3 * L = ")
-                .append(3 * L).append(" bits\n");
-        sb.append(String.format("Ratio = %.4f\n", getRatio()));
-        sb.append(String.format("Reduction = %.2f%%\n", getReduction()));
-
-        //Round-trip check
-        sb.append("Decode(Encode(S)) == S: ")
-                .append(verifyRoundTrip(s) ? "OK" : "FAILED").append("\n\n");
-
-        //Complexity note required by the project statement
-        sb.append("Complexity: the two minimum nodes are chosen by a linear scan over the pool, ")
-                .append("O(k) per selection. It is done 2(k-1) times, so tree construction is O(k^2). ")
-                .append("Since k <= 6, this is effectively constant.\n");
+        sb.append(line).append("\n");
+        sb.append("Encoded   : ").append(encode(s)).append("\n");
+        sb.append("Bits      : ").append(getEncodedBitCount()).append(" / ").append(3 * L).append("\n");
+        sb.append(String.format("Ratio     : %.4f  |  Reduction: %.2f%%\n", getRatio(), getReduction()));
+        sb.append("Round-trip: ").append(verifyRoundTrip(s) ? "OK" : "FAILED").append("\n");
+        sb.append(line).append("\n");
+        //Complexity: linear scan O(k) per pick, 2(k-1) times -> O(k^2) (k <= 6, effectively O(1)).
+        sb.append("Complexity: effectively O(1)");
 
         return sb.toString();
     }
