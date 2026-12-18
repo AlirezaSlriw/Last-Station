@@ -178,4 +178,83 @@ public class TuiView {
             System.out.println(LINE);
         }
     }
+
+    private void pause(){
+        System.out.println(LINE);
+        System.out.print("Press Enter to return... ");
+        if(sc.hasNextLine()){
+            sc.nextLine();
+        }
+    }
+
+    private String describe(WagonNode wagon){
+        return (wagon == null) ? "(none)" : "#" + wagon.getId() + " (weight " + wagon.getWeight() + ")";
+    }
+
+    private void printSectionTable(String title, WagonNode head, int size){
+        System.out.println(paint(BOLD, title) + " - " + size + " wagon(s)");
+        if(head == null){
+            System.out.println("  (empty)");
+            System.out.println();
+            return;
+        }
+        System.out.println("  " + pad("Pos", 5) + "| " + pad("Id", 12) + "| Weight");
+        int position = 1;
+        WagonNode current = head;
+        while(current != null){
+            System.out.println("  " + pad(String.valueOf(position), 5) + "| "
+                    + pad(String.valueOf(current.getId()), 12) + "| " + current.getWeight());
+            current = current.getNext();
+            position++;
+        }
+        System.out.println();
+    }
+
+    //full state (SHOW)
+    public void printFullState(StationEngine engine){
+        clearScreen();
+        printHeader("STATION STATE");
+        printSectionTable("INPUT QUEUE (front first)", engine.getInputHead(), engine.getInputSize());
+        printSectionTable("STACK (top first)", engine.getStackTop(), engine.getStackSize());
+        printSectionTable("OUTPUT QUEUE (front first)", engine.getOutputHead(), engine.getOutputSize());
+
+        int weight = engine.getCurrentWeight();
+        int count = engine.getStackSize();
+        System.out.println(LINE);
+        System.out.println("Stack weight : " + weight + " / " + engine.getMaxWeight()
+                + "  (remaining " + (engine.getMaxWeight() - weight) + ")");
+        System.out.println("Stack wagons : " + count + " / " + engine.getMaxCount()
+                + "  (remaining " + (engine.getMaxCount() - count) + ")");
+        System.out.println("Top of stack : " + describe(engine.getStackTop()));
+        System.out.println("Input front  : " + describe(engine.getInputHead()));
+        System.out.println("Output front : " + describe(engine.getOutputHead()));
+        pause();
+    }
+
+    public void printHelp(){
+        clearScreen();
+        printHeader("COMMANDS");
+        System.out.println(pad("ENQ <id> <weight>", 19) + "- add a new wagon to the end of the input queue");
+        System.out.println(pad("PUSH", 19) + "- move the front of the input queue onto the stack");
+        System.out.println(pad("POP", 19) + "- move the top of the stack to the output queue");
+        System.out.println(pad("BYPASS", 19) + "- send the input front straight to the output queue");
+        System.out.println(pad("DEQ", 19) + "- the front wagon of the output queue leaves for good");
+        System.out.println(pad("FIND <id>", 19) + "- show the section, position and weight of a wagon");
+        System.out.println(pad("SHOW", 19) + "- show the full station state");
+        System.out.println(pad("COMPRESS", 19) + "- compress the event log with Huffman coding");
+        System.out.println(pad("HELP", 19) + "- show this list");
+        System.out.println(pad("EXIT", 19) + "- release all wagons and quit");
+        System.out.println(LINE);
+        System.out.println("Keywords are not case-sensitive. id and weight must be positive");
+        System.out.println("whole numbers. A wagon heavier than W can wait in the input");
+        System.out.println("queue but can never be pushed onto the stack.");
+        pause();
+    }
+
+    public void printReport(String text){
+        clearScreen();
+        printHeader("REPORT");
+        System.out.println(text);
+        pause();
+    }
 }
